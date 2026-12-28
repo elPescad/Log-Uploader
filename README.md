@@ -1,4 +1,4 @@
-# Tiered-Telemetry-Stream
+# Log-Uploader
 
 [Source Code](http://github.com/elPescad/tiered-telemetry-stream/blob/main/src/main.rs)
 
@@ -41,7 +41,7 @@ The system utilizes a decoupled producer-consumer architecture powered by a thre
 
 ---
 
-## ⚡ Performance & High-Concurrency Benchmarks
+## Performance & High-Concurrency Benchmarks
 
 Tested with `wrk` on Arch Linux against a budget **2 vCPU core (4 threads total)** GCP Compute Engine VM instance running Linux kernel network stack optimizations (**Google BBR congestion control + Fair Queueing `fq`**).
 
