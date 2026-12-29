@@ -1,20 +1,22 @@
 // Describe what the Stack is and what the Heap is? Which is faster for memory operations? 2pts
 // Answer in the form of a comment:
 /*
- *
+ Both the stack and heap are spaces in memory. The stack is used for function calls where each function calls a frame and it is tied 
+ to the function's lifetime. The heap is more dynamic and free and it is used for data that needs to survive longer than just a single function.
+ The stack is faster for memory operations since when allocating it is LIFO while the heap needs to search for available space.
  */
 
 // What is a thread? Answer can be metaphorical, literal, or descriptive. 1pt
 // Answer in the form of a comment:
 /*
- *
+ A thread is its own process in a computer. It allows you to execute a programs simulataneously/parallely. 
  */
 
 // What is a green thread? Answer can be metaphorical, literal, or descriptive. 1pt.
 // Hint: The operating system has no idea it exists.
 // Answer in the form of a comment:
 /*
- *
+ I have no idea what a green thread is. 
  */
 use tokio::net::TcpListener;
 use tokio::fs::OpenOptions;
@@ -83,7 +85,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
  
     // Answer in the form of a comment: 
     /*
-     *
+     * Every thread is going to create its own stack and container that will then be stored in the heap. What the threads should 
+     do instead is have a pointer pointing to the message in the heap and instead of a creating a new one everytime. 
      */
     let (tx, _rx) = broadcast::channel::<Message>(10_000);
     
@@ -127,7 +130,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
                     //Answer in the form of a comment: 
                     /*
-                     *
+                     * About 10 or 11 MB
                      */
                     if current_file_size >= 10 * 1024 * 1024 {
                         println!("Log reached threshold. rotating and uploading...");
@@ -150,7 +153,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
                         // Answer in the form of a comment:
                         /*
-                         *
+                         * A scenario where this may be triggered is where the file reaches the limit in the same second as the file before it
+                         Both threads will try to name the file the same thing and it will rename a file incorrectly
                          */
                         let timestamp = std::time::SystemTime::now()
                             .duration_since(std::time::UNIX_EPOCH)
