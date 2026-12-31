@@ -1,20 +1,21 @@
 // Describe what the Stack is and what the Heap is? Which is faster for memory operations? 2pts
 // Answer in the form of a comment:
-/*
- *
+/*Stack is where a function keeps it local var. Everything on it has a fixed size, and will clear itself when the function ends
+ *Heap is used for stuf that can grow, like a Vec or Hashmap
+ *Although Heap is better since it has more room, a stack is faster for memory operations
  */
 
 // What is a thread? Answer can be metaphorical, literal, or descriptive. 1pt
 // Answer in the form of a comment:
-/*
+/*A thread is like a worker in a resturant, different people working different tasks, with the same kitchen/menu. 
  *
  */
 
 // What is a green thread? Answer can be metaphorical, literal, or descriptive. 1pt.
 // Hint: The operating system has no idea it exists.
 // Answer in the form of a comment:
-/*
- *
+/*green thread is a lightweight thread
+ *It's like a cook that does multiple orders instead of making one item and then the next
  */
 use tokio::net::TcpListener;
 use tokio::fs::OpenOptions;
@@ -82,8 +83,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
      */
  
     // Answer in the form of a comment: 
-    /*
-     *
+    /*Not sure, I think it would be ineffecient because the messages are on a heap, so it  would be slow
+     *Also, every reciever would have to account for the their own copy. Memory would have to be allocated consistently
      */
     let (tx, _rx) = broadcast::channel::<Message>(10_000);
     
@@ -126,7 +127,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                     */
 
                     //Answer in the form of a comment: 
-                    /*
+                    /*10 MB
                      *
                      */
                     if current_file_size >= 10 * 1024 * 1024 {
